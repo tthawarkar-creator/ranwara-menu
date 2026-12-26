@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ranwara Menu</title>
+<meta name="claude:search" content="Ranwara hotel food menu with prices. Filter veg and non-veg dishes and jump to thali, starters, Chinese, main course, biryani, breads and drinks. Dark maroon mobile menu.">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2b0f1c;--bar:#1d0a13;--ink:#f6e3c4;--acc:#f0925f;--line:#6a3a45;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:120px}*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.35 Rajdhani,sans-serif}
+main,header,nav div{max-width:600px;margin:auto;padding:0 16px}
+header{text-align:center;padding-top:20px}
+h1{font:44px 'Rozha One',serif;margin:0;color:var(--acc)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bar);padding:8px 0;z-index:2}
+nav div{display:flex;gap:8px;overflow-x:auto}
+button,nav a{font:700 15px Rajdhani,sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:20px;padding:6px 14px;white-space:nowrap;text-decoration:none}
+button{flex:1}button[aria-pressed=true]{background:var(--ink);color:var(--bar)}
+nav div+div{margin-top:8px}
+h2{font:28px 'Rozha One',serif;color:var(--acc);border-bottom:1px solid var(--line);margin:28px 0 4px}
+h3{margin:16px 0 4px;font-size:19px;display:flex;align-items:center;gap:8px}
+h3 i{width:12px;height:12px;border-radius:50%;background:#52b85a}h3 i.n{background:#e5533d}h3 i.b{background:linear-gradient(90deg,#52b85a 50%,#e5533d 50%)}
+p{margin:0;display:flex;gap:12px;padding:5px 0;border-bottom:1px dotted var(--line)}
+p span{flex:1}p b{white-space:nowrap}small{display:block;opacity:.75;font-size:14px}
+.note{display:block;border:0;opacity:.85;margin-top:8px}
+</style></head><body>
+<header><h1>Ranwara</h1><p class="note">पार्सल जेवण मिळेल. ऑर्डर दिल्यानंतर १५-२० मिनिटे वेळ लागेल.</p></header>
+<nav><div id="f"><button data-f="a" aria-pressed="true">All</button><button data-f="v" aria-pressed="false">Veg</button><button data-f="n" aria-pressed="false">Non-Veg</button></div><div id="j"></div></nav>
+<main id="m"></main>
+<script>
+const D=[
+["Thali",
+["Ranwara Thali (limited)","v","Veg Thali|100|Shevbhaji + Matki / Baingan / Green Peas + Dal Vati + Roti / Chapati / Bhakari + Plain / Jeera Rice","एका थाळीमध्ये एकानेच जेवण करावे. दोघांमध्ये शेअर केल्यास ₹100 एक्स्ट्रा."],
+["Ranwara Thali (limited)","n","Egg Thali|100|Egg Curry + Roti / Chapati / Bhakari + Plain / Jeera Rice;Chicken Thali|150|Chicken + Roti / Chapati / Bhakari + Plain / Jeera Rice;Fish Thali|150|Fish + Roti / Chapati / Bhakari + Plain / Jeera Rice;Mutton Thali|300|Mutton + Roti / Chapati / Bhakari + Plain / Jeera Rice","एका थाळीमध्ये एकानेच जेवण करावे. दोघांमध्ये शेअर केल्यास ₹100 एक्स्ट्रा."],
+["Special Unlimited Thali","v","Special Veg Thali|180|Kaju Masala / Kaju Paneer / Paneer Masala / Mix Veg + Shevbhaji + Dal Vati + Roti / Chapati / Bhakari + Plain / Jeera / Biryani / Veg Pulav + Salad","एका थाळीमध्ये दोघांनी जेवण केल्यास ₹100 चार्ज लागेल."],
+["Special Unlimited Thali","n","Special Chicken Thali|250|Chicken Curry + Alani + Fry + Roti / Chapati / Bhakari + Plain / Jeera Rice + Salad;Special Fish Thali|250|Fish Curry + Roasted Fish + Fish Fry + Roti / Chapati / Bhakari + Plain / Jeera Rice + Salad;Special Mutton Thali|400|Mutton Curry + Alani + Fry + Roti / Chapati / Bhakari + Plain / Jeera Rice + Salad","एका थाळीमध्ये दोघांनी जेवण केल्यास ₹100 चार्ज लागेल. स्पेशल बोल्हाई मटण."]],
+["Starters",
+["Veg starters","v","Fry Papad|15;Masala Papad|30;Soyabin Chilli|180;Paneer Chilli (6 pcs)|180"]],
+["Chinese",
+["Veg soup","v","Veg Manchow Soup|50;Veg Hot & Sour Soup|50;Tomato Soup|70"],
+["Chicken soup","n","Chicken Manchow Soup|70;Chicken Hot & Sour Soup|70;Chicken Clear Soup|70"],
+["Veg Chinese starters","v","Paneer Chilli Dry (6 pcs)|180;Paneer Chilli Gravy (6 pcs)|190;Veg Manchurian Dry (6 pcs)|180;Veg Manchurian Gravy (6 pcs)|190;Paneer 65 (6 pcs)|190"],
+["Chicken Chinese starters","n","Chicken Lollipop (4 pcs)|120;Chicken Manchurian Dry (6 pcs)|180;Chicken Chilli Dry (6 pcs)|180;Chicken 65 (6 pcs)|190;Chicken Lollipop Masala (3 pcs)|180;Chicken Lollipop Gravy (3 pcs)|190;Chicken Manchurian Gravy (6 pcs)|190;Chicken Chilli Gravy (6 pcs)|190"],
+["Veg rice / noodles","v","Fried|140;Schezwan|140;Hong Kong|150;Singapuri|150;Triple|180;Manchurian|180"],
+["Chicken rice / noodles","n","Fried Rice / Hakka|140;Schezwan|140;Hong Kong|150;Singapuri|150;Combination|150;Schezwan Triple|190;Manchurian|190;Combo: any half chicken rice / noodles + 2 lollipops|200"],
+["Egg rice / noodles","n","Egg Fried Rice / Hakka Noodles|130;Egg Schezwan Rice / Noodles|130;Egg Triple Rice / Noodles|150"]],
+["Main course",
+["Veg (small / full)","v","Mataki Fry|70 / 100;Chana Fry|70 / 100;Soyabin Fry|70 / 100;Akkha Masur Fry|70 / 100;Soyabin Masala|140;Shevbhaji|70 / 100;Chana Masala|70 / 100;Baingan Masala|70 / 100;Mataki Masala|70 / 100;Akkha Masoor Masala|70 / 100;Dal Fry|80;Dal Tadka|100;Green Peas Masala|80 / 130;Mix Veg|90 / 170;Veg Kolhapuri|100 / 190;Mutter Paneer Masala|110 / 180;Paneer Masala|110 / 190;Paneer Butter Masala|120 / 200;Veg Maratha|120 / 200;Paneer Tikka Masala|130 / 210;Kaju Paneer Masala|130 / 210;Kaju Curry|120 / 190;Kaju Masala|130 / 210;Veg Handi|300;Paneer Handi|350;Shahi Paneer|230;Veg Patiyala|230;Veg Kofta|230;Paneer Maharaja|230;Paneer Patiyala|230;Veg Kadai|220;Paneer Pasanda|220;Paneer Bhurji|120 / 220"],
+["Rassa Vati","b","Veg / Non-Veg Rassa Vati|70"],
+["Chicken","n","Special Ranwara Chicken (5 pcs)|200;Chicken Alani Rice (3 pcs)|120;Chicken Fry (5 pcs)|160;Chicken Alani (5 pcs)|160;Chicken Curry (5 pcs)|170;Chicken Masala (5 pcs)|180;Chicken Butter Masala (5 pcs)|190;Chicken Adraki Masala (5 pcs)|190;Chicken Kolhapuri (5 pcs)|200;Chicken Tikka Masala|230;Chicken Kadai|230;Chicken Handi (8 pcs)|350;Chicken Malvani (8 pcs)|360"],
+["Mutton","n","Mutton Curry (5 pcs)|230;Mutton Fry (5 pcs)|230;Mutton Alani (5 pcs)|230;Mutton Masala (5 pcs)|250;Mutton Handi (8 pcs)|470"],
+["Fish","n","Fish Fry|100;Roasted Fish|100;Fish Curry|120;Fish Masala|140"],
+["Egg","n","Egg Plate (2 eggs)|30;Egg Fry (2 eggs)|40;Egg Omelette (2 eggs)|40;Egg Bhurji (3 eggs)|70;Egg Curry (2 eggs)|100;Egg Masala (2 eggs)|120"]],
+["Biryani & Rice",
+["Veg (half / full)","v","Veg Dum Biryani|80 / 150;Paneer Dum Biryani|100 / 180;Veg Pulav|80 / 150;Masala Rice|80 / 150;Dal Khichadi|100 / 180;Tadka Dal Khichadi|130 / 200;Veg Dum Biryani 1 kg|800;Plain Rice|40;Jeera Rice|60"],
+["Non-veg (half / full)","n","Chicken Dum Biryani|100 / 180;Chicken Tandoor Biryani|120 / 200;Mutton Dum Biryani|150 / 270;Egg Dum Biryani|80 / 150;Chicken Dum Biryani 1 kg|900;Mutton Dum Biryani 1 kg|1500"]],
+["Roti",
+["Roti / Bhakri / Paratha","v","Chapati|15;Tandoor Roti|15;Butter Tandoor Roti|20;Bhakari|25;Butter Kulcha|25;Butter Laccha Paratha|40;Butter Naan|40"]],
+["Drinks",
+["Water, cold drinks & ice cream","v","Pepsi, Thums Up, Coca-Cola, Sprite|MRP;Maaza, Slice, Mirinda, 7 Up, Mountain Dew|MRP;Mineral Water|MRP;Ice Cream|MRP"]]];
+function draw(f){
+const S=D.map(([s,...g])=>[s,g.filter(x=>f=="a"||x[1]==f||x[1]=="b")]).filter(x=>x[1].length);
+j.innerHTML=S.map(([s],i)=>`<a href="#s${i}">${s}</a>`).join("");
+m.innerHTML=S.map(([s,g],i)=>`<section id="s${i}"><h2>${s}</h2>`+g.map(([h,t,l,n])=>`<h3><i class="${t}"></i>${h}</h3>`+l.split(";").map(r=>{const[a,p,d]=r.split("|");return `<p><span>${a}${d?`<small>${d}</small>`:""}</span><b>${p=="MRP"?p:"₹"+p}</b></p>`}).join("")+(n?`<p class="note">${n}</p>`:"")).join("")+"</section>").join("")}
+document.getElementById("f").onclick=e=>{const b=e.target.closest("button");if(!b)return;[...b.parentNode.children].forEach(x=>x.setAttribute("aria-pressed",x==b));draw(b.dataset.f);scrollTo(0,0)};
+const j=document.getElementById("j"),m=document.getElementById("m");draw("a");
+</script></body></html>
